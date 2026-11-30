@@ -196,3 +196,23 @@ The official X website can be found at [https://x.com](https://x.com). "X" and "
 
 This project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute it in accordance with the terms of the license.
 
+---
+
+## Türkçe Özet
+
+**X Follow Highlight**, X (eski adıyla Twitter) üzerinde sizi takip eden hesapların **"Seni takip ediyor"** rozetini yüksek kontrastlı parlak neon yeşil (`#39e58c`) bir etiketle otomatik olarak vurgulayan hafif bir Google Chrome eklentisidir (Manifest V3).
+
+### Öne Çıkan Özellikler
+- **Dil Bağımsız Algılama**: Metin eşleştirmesi yerine X'in dahili `[data-testid="userFollowIndicator"]` özniteliğini kullanır; Türkçe, İngilizce ve diğer tüm dillerde sorunsuz çalışır.
+- **Yüksek Performanslı DOM İzleme**: `MutationObserver` ve `requestAnimationFrame` birleşimi ile sonsuz kaydırmada 60 FPS akıcılığı korur.
+- **Anlık Açma / Kapama**: Eklenti açılır penceresinden tek tıkla aktif edilip kapatılabilir ve tercihler `chrome.storage.sync` ile tarayıcılar arasında saklanır.
+- **Tam Gizlilik**: Harici ağ isteği, izleme veya telemetri içermez; yalnızca yerel tarayıcı ortamında çalışır.
+
+### Kurulum
+1. Bu depoyu klonlayın veya ZIP arşivini indirip çıkarın:
+   ```bash
+   git clone https://github.com/bynextex/x-follow-highlight.git
+   ```
+2. Chrome'da `chrome://extensions/` adresine gidin ve sağ üstten **Geliştirici modu** seçeneğini açın.
+3. Sol üstten **Paketlenmemiş öğe yükle** butonuna tıklayıp `x-follow-highlight` klasörünü seçin.
+
