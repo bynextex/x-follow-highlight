@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusDot = document.getElementById('status-dot');
   const statusText = document.getElementById('status-text');
   const storageStatus = document.getElementById('storage-status');
+  const lifecycleController = new AbortController();
+  let feedbackTimer = null;
 
   const STORAGE_KEY = 'enabled';
   const DEFAULT_ENABLED = true;
@@ -38,11 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isEnabled) {
       statusDot.classList.add('active');
       statusText.textContent = 'Highlighting is on';
-      statusText.style.color = '#f7f9f9';
+      statusText.style.color = 'var(--text-primary)';
     } else {
       statusDot.classList.remove('active');
       statusText.textContent = 'Highlighting is off';
-      statusText.style.color = '#8b98a5';
+      statusText.style.color = 'var(--text-secondary)';
     }
   }
 
@@ -53,12 +55,14 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   function showFeedback(msg, isError = false) {
     if (!storageStatus) return;
+    if (feedbackTimer) clearTimeout(feedbackTimer);
     storageStatus.textContent = msg;
-    storageStatus.style.color = isError ? '#ff6b6b' : '#39e58c';
+    storageStatus.style.color = isError ? 'var(--accent-red, #ff6b6b)' : 'var(--accent-green)';
 
-    setTimeout(() => {
+    feedbackTimer = setTimeout(() => {
       storageStatus.textContent = 'Saved across sessions';
       storageStatus.style.color = '';
+      feedbackTimer = null;
     }, 2000);
   }
 
@@ -163,8 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Event listener for toggle switch change
   toggleSwitch.addEventListener('change', (e) => {
     saveState(e.target.checked);
-  });
+  }, { signal: lifecycleController.signal });
+
+  window.addEventListener('pagehide', () => {
+    lifecycleController.abort();
+    if (feedbackTimer) clearTimeout(feedbackTimer);
+  }, { once: true });
 
   // Initial load
   loadState();
-});
+}, { once: true });

@@ -214,14 +214,19 @@
     }
   }
 
+  let routeTimerShort = null;
+  let routeTimerLong = null;
+
   /**
    * Handles SPA route transitions and page lifecycle events.
    */
   function handleUrlChange() {
     if (isEnabled) {
+      if (routeTimerShort) clearTimeout(routeTimerShort);
+      if (routeTimerLong) clearTimeout(routeTimerLong);
       // Short delay to allow dynamic SPA view to begin mounting
-      setTimeout(() => scanAndHighlight(document), 100);
-      setTimeout(() => scanAndHighlight(document), 500);
+      routeTimerShort = setTimeout(() => scanAndHighlight(document), 100);
+      routeTimerLong = setTimeout(() => scanAndHighlight(document), 500);
     }
   }
 
@@ -231,6 +236,12 @@
   function setupNavigationListeners() {
     window.addEventListener('popstate', handleUrlChange);
     window.addEventListener('hashchange', handleUrlChange);
+    window.addEventListener('pagehide', () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.removeEventListener('hashchange', handleUrlChange);
+      if (routeTimerShort) clearTimeout(routeTimerShort);
+      if (routeTimerLong) clearTimeout(routeTimerLong);
+    }, { once: true });
 
     // Also observe document readyState
     if (document.readyState === 'loading') {
@@ -238,7 +249,7 @@
         if (isEnabled) {
           startHighlighting();
         }
-      });
+      }, { once: true });
     }
   }
 
